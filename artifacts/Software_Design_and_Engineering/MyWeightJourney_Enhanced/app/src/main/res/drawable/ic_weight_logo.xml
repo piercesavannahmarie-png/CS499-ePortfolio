@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Purple outer circle -->
+    <path
+        android:fillColor="@color/accent_purple"
+        android:pathData="M60,4A56,56 0,1 0,60 116A56,56 0,1 0,60 4" />
+
+    <!-- Blue inner circle -->
+    <path
+        android:fillColor="@color/primary_blue"
+        android:pathData="M60,14A46,46 0,1 0,60 106A46,46 0,1 0,60 14" />
+
+    <!-- White scale body -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M35,42Q35,32 45,32H75Q85,32 85,42V82Q85,90 77,90H43Q35,90 35,82Z" />
+
+    <!-- Purple scale display -->
+    <path
+        android:fillColor="@color/accent_purple"
+        android:pathData="M45,42Q45,38 49,38H71Q75,38 75,42V55H45Z" />
+
+    <!-- White scale dial -->
+    <path
+        android:fillColor="@color/white"
+        android:pathData="M60,41A8,8 0,1 0,60 57A8,8 0,1 0,60 41" />
+
+    <!-- Blue needle -->
+    <path
+        android:fillColor="@color/primary_blue"
+        android:pathData="M59,48L67,43L62,51Z" />
+
+    <!-- Purple decorative progress line -->
+    <path
+        android:fillColor="@color/accent_purple"
+        android:pathData="M45,68H75V73H45Z" />
+
+</vector>
