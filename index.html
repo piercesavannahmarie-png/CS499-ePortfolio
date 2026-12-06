@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Savannah Pierce's Computer Science Capstone ePortfolio">
   <title>Savannah Pierce | Computer Science ePortfolio</title>
+
   <style>
     :root {
       --bg: #0d1220;
@@ -13,11 +15,16 @@
       --muted: #b5c0d5;
       --accent: #a99bff;
       --blue: #78c9ff;
+      --border: #34405d;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -43,14 +50,24 @@
       color: var(--accent);
     }
 
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
     nav a {
       color: var(--text);
       text-decoration: none;
-      margin-left: 20px;
     }
 
     nav a:hover, a:hover {
-      color: var(--blue);
+      color: var(--accent);
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 5px;
     }
 
     .hero {
@@ -76,6 +93,24 @@
       color: var(--muted);
     }
 
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 25px auto;
+      max-width: 800px;
+    }
+
+    .skill {
+      background: rgba(169, 155, 255, 0.1);
+      border: 1px solid #514775;
+      border-radius: 20px;
+      padding: 5px 14px;
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
     .button {
       display: inline-block;
       background: var(--accent);
@@ -90,6 +125,22 @@
     .button:hover {
       background: var(--blue);
       color: #101426;
+    }
+
+    .button-secondary {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 11px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .button-secondary:hover {
+      background: rgba(169, 155, 255, 0.1);
+      color: var(--text);
     }
 
     main {
@@ -108,7 +159,7 @@
 
     .section-intro {
       color: var(--muted);
-      max-width: 800px;
+      max-width: 850px;
     }
 
     .grid {
@@ -120,7 +171,7 @@
 
     .card {
       background: var(--card);
-      border: 1px solid #34405d;
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 25px;
     }
@@ -130,8 +181,18 @@
       margin-top: 0;
     }
 
+    .card h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
     .card p {
       color: var(--muted);
+    }
+
+    .card li {
+      color: var(--muted);
+      margin-bottom: 7px;
     }
 
     .tag {
@@ -139,6 +200,35 @@
       color: var(--accent);
       font-size: 0.85rem;
       margin-bottom: 12px;
+    }
+
+    .project-card {
+      margin-top: 25px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .pending {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .video-details {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 25px 0;
     }
 
     a {
@@ -153,163 +243,508 @@
     }
 
     @media (max-width: 600px) {
-      header { justify-content: center; }
-      nav a { margin: 0 8px; }
-      .hero { padding: 65px 20px; }
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .hero {
+        padding: 65px 20px;
+      }
+
+      main {
+        padding: 20px 16px 50px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .project-links {
+        flex-direction: column;
+      }
+
+      .project-links a {
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <!-- Main Navigation -->
   <header>
     <div class="logo">SP | CS ePortfolio</div>
+
     <nav aria-label="Main navigation">
-      <a href="#about">About</a>
+      <a href="#self-assessment">Self-Assessment</a>
+      <a href="#code-review">Code Review</a>
       <a href="#projects">Projects</a>
-      <a href="#capstone">Capstone</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
+  <!-- Introduction -->
   <div class="hero">
     <h1>Savannah Pierce</h1>
-    <h2>Computer Science | AI & Machine Learning Engineering</h2>
+
+    <h2>Computer Science | Aspiring AI &amp; Machine Learning Engineer</h2>
+
     <p>
       Welcome to my Computer Science Capstone ePortfolio.
       Explore my work in software engineering, algorithms,
-      data structures, and database development.
+      data structures, database development, and secure,
+      data-driven computing solutions.
     </p>
-    <a class="button" href="#projects">Explore My Projects</a>
+
+    <div class="skills">
+      <span class="skill">Java</span>
+      <span class="skill">C++</span>
+      <span class="skill">Python</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">MongoDB</span>
+      <span class="skill">SQLite</span>
+      <span class="skill">Machine Learning</span>
+      <span class="skill">Software Security</span>
+    </div>
+
+    <a class="button" href="#projects">
+      Explore My Projects
+    </a>
   </div>
 
   <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p>
-        I am a Computer Science student at Southern New Hampshire
-        University with a strong interest in artificial intelligence,
-        machine learning, and software development.
-      </p>
-      <p>
-        Throughout my degree program, I have developed applications
-        using Java, C++, Python, and JavaScript. My coursework has
-        included mobile application development, full-stack web
-        development, database management, algorithms, and
-        artificial intelligence.
-      </p>
-      <p>
-        My professional goal is to pursue a career in AI and
-        machine learning engineering, building reliable,
-        efficient, and data-driven software solutions.
-      </p>
+
+    <!-- Professional Self-Assessment -->
+    <section id="self-assessment">
+      <h2>Professional Self-Assessment</h2>
+
+      <div class="card">
+        <h3>About Me</h3>
+
+        <p>
+          I am a Computer Science student at Southern New Hampshire
+          University with a strong interest in artificial intelligence,
+          machine learning, and software development.
+        </p>
+
+        <p>
+          Throughout my degree program, I have developed applications
+          using Java, C++, Python, and JavaScript. My coursework has
+          included mobile application development, full-stack web
+          development, database management, algorithms, software
+          security, and artificial intelligence.
+        </p>
+
+        <p>
+          My professional goal is to pursue a career in AI and
+          machine learning engineering, building reliable,
+          efficient, secure, and data-driven software solutions.
+        </p>
+
+        <hr class="divider">
+
+        <p class="pending">
+          My complete professional self-assessment will be
+          published as part of the finalized capstone.
+        </p>
+      </div>
     </section>
 
+    <!-- Code Review -->
+    <section id="code-review">
+      <h2>Capstone Code Review</h2>
+
+      <p class="section-intro">
+        The code review serves as the foundation for my capstone
+        enhancements. It examines the original artifacts,
+        identifies opportunities for improvement, and explains
+        the planned technical enhancements.
+      </p>
+
+      <div class="card">
+        <span class="tag">CS 499 | Milestone One</span>
+
+        <h3>Original Artifact Review and Enhancement Plan</h3>
+
+        <p>
+          This presentation evaluates the functionality,
+          architecture, algorithms, database design, and
+          security considerations of three computer science
+          artifacts developed throughout my degree program.
+        </p>
+
+        <h4>Artifacts Reviewed</h4>
+
+        <ul>
+          <li>
+            MyWeightJourney Android Application -
+            Software Design and Engineering
+          </li>
+
+          <li>
+            ABCU Course Planner -
+            Algorithms and Data Structures
+          </li>
+
+          <li>
+            Travlr Getaways Full-Stack Application -
+            Databases
+          </li>
+        </ul>
+
+        <p>
+          The review also discusses design decisions,
+          potential vulnerabilities, enhancement strategies,
+          and alignment with the five computer science
+          capstone course outcomes.
+        </p>
+
+        <div class="project-links">
+
+          <a class="button"
+             href="https://github.com/piercesavannahmarie-png/CS499-ePortfolio/releases/download/code-review-v1.0/2-2.Milestone.1_Savannah.Pierce.CS499.mp4">
+            Download Code Review Video
+          </a>
+
+          <a class="button-secondary"
+             href="https://github.com/piercesavannahmarie-png/CS499-ePortfolio/releases/tag/code-review-v1.0"
+             target="_blank"
+             rel="noopener noreferrer">
+            View GitHub Release
+          </a>
+
+        </div>
+
+        <p class="video-details">
+          MP4 video | Approximately 286 MB |
+          Hosted through GitHub Releases.
+          The video can be downloaded and played using
+          a local media player.
+        </p>
+      </div>
+    </section>
+
+    <!-- Capstone Projects -->
     <section id="projects">
-      <h2>Capstone Projects</h2>
+      <h2>Capstone Artifacts</h2>
+
       <p class="section-intro">
-        These three projects were selected for enhancement as part
-        of my CS 499 Computer Science Capstone. Each demonstrates
-        a different area of computer science.
+        The following three artifacts demonstrate my technical
+        growth across software design and engineering,
+        algorithms and data structures, and databases.
+        Each project builds upon coursework completed
+        throughout my Computer Science degree program.
+      </p>
+
+      <!-- Enhancement One -->
+      <article class="card project-card" id="software-engineering">
+
+        <span class="tag">
+          Enhancement One | CS 360
+        </span>
+
+        <h3>MyWeightJourney</h3>
+
+        <h4>Software Design and Engineering</h4>
+
+        <p>
+          MyWeightJourney is an Android application developed
+          in Java that allows users to manage personal weight
+          records, establish goals, and monitor their progress.
+          The application uses SQLite for local data storage.
+        </p>
+
+        <h4>Capstone Enhancements</h4>
+
+        <ul>
+          <li>Improved modular software architecture.</li>
+          <li>Dedicated weight validation and calculation logic.</li>
+          <li>Enhanced goal-weight management.</li>
+          <li>Improved password hashing and authentication security.</li>
+          <li>User-specific data access and privacy protections.</li>
+          <li>Improved application reliability and maintainability.</li>
+        </ul>
+
+        <h4>Technologies</h4>
+
+        <p>
+          Java, Android Studio, Android SDK, SQLite,
+          XML, and secure password hashing.
+        </p>
+
+        <hr class="divider">
+
+        <h4>Project Resources</h4>
+
+        <div class="project-links">
+          <a class="button-secondary"
+             href="https://github.com/piercesavannahmarie-png/CS360-Mobile-Architect-Programming"
+             target="_blank"
+             rel="noopener noreferrer">
+            Original Source Code
+          </a>
+        </div>
+
+        <p class="pending">
+          Finalized enhanced source code, project narrative,
+          screenshots, and testing documentation will be
+          published following final revisions.
+        </p>
+
+      </article>
+
+      <!-- Enhancement Two -->
+      <article class="card project-card" id="algorithms">
+
+        <span class="tag">
+          Enhancement Two | CS 300
+        </span>
+
+        <h3>ABCU Course Planner</h3>
+
+        <h4>Algorithms and Data Structures</h4>
+
+        <p>
+          The ABCU Course Planner is a C++ application
+          originally developed to store, retrieve, and display
+          academic course information using a binary search tree.
+          The enhanced application extends this functionality
+          through prerequisite relationship analysis and
+          course planning.
+        </p>
+
+        <h4>Capstone Enhancements</h4>
+
+        <ul>
+          <li>Directed graph representation of prerequisites.</li>
+          <li>Kahn's topological sorting algorithm.</li>
+          <li>Prerequisite cycle detection.</li>
+          <li>Improved academic course planning.</li>
+          <li>Enhanced CSV parsing and input validation.</li>
+          <li>Modern C++ memory management techniques.</li>
+        </ul>
+
+        <h4>Technologies</h4>
+
+        <p>
+          C++, Visual Studio, binary search trees,
+          directed graphs, topological sorting, and CSV processing.
+        </p>
+
+        <hr class="divider">
+
+        <h4>Project Resources</h4>
+
+        <div class="project-links">
+          <a class="button-secondary"
+             href="https://github.com/piercesavannahmarie-png/CS300-Analysis-and-Design"
+             target="_blank"
+             rel="noopener noreferrer">
+            Original Source Code
+          </a>
+        </div>
+
+        <p class="pending">
+          Finalized enhanced source code, project narrative,
+          algorithm complexity analysis, and testing datasets
+          will be published following final revisions.
+        </p>
+
+      </article>
+
+      <!-- Enhancement Three -->
+      <article class="card project-card" id="databases">
+
+        <span class="tag">
+          Enhancement Three | CS 465
+        </span>
+
+        <h3>Travlr Getaways</h3>
+
+        <h4>Databases</h4>
+
+        <p>
+          Travlr Getaways is a full-stack travel management
+          application developed using the MEAN stack.
+          The application includes a customer-facing website,
+          an Angular administrative interface, a RESTful API,
+          and a MongoDB database.
+        </p>
+
+        <h4>Capstone Enhancements</h4>
+
+        <ul>
+          <li>Improved database schema and data validation.</li>
+          <li>Numeric price migration and trip code normalization.</li>
+          <li>Unique, individual, and compound database indexes.</li>
+          <li>Advanced searching, filtering, sorting, and pagination.</li>
+          <li>MongoDB aggregation and statistical reporting.</li>
+          <li>Database query performance analysis.</li>
+          <li>HTML sanitization and improved API security.</li>
+          <li>Verification of JWT authentication protections.</li>
+        </ul>
+
+        <h4>Technologies</h4>
+
+        <p>
+          MongoDB, Mongoose, Express, Angular, Node.js,
+          JavaScript, Postman, and MongoDB Compass.
+        </p>
+
+        <hr class="divider">
+
+        <h4>Project Resources</h4>
+
+        <div class="project-links">
+          <a class="button-secondary"
+             href="https://github.com/piercesavannahmarie-png/cs465-fullstack"
+             target="_blank"
+             rel="noopener noreferrer">
+            Original Source Code
+          </a>
+        </div>
+
+        <p class="pending">
+          Finalized enhanced source code, project narrative,
+          database setup instructions, and performance
+          documentation will be published following final revisions.
+        </p>
+
+      </article>
+
+    </section>
+
+    <!-- Course Outcomes -->
+    <section id="course-outcomes">
+
+      <h2>Computer Science Course Outcomes</h2>
+
+      <p class="section-intro">
+        My capstone artifacts are designed to demonstrate
+        the five program outcomes through technical
+        implementation, professional communication,
+        evaluation, and secure software development.
       </p>
 
       <div class="grid">
+
         <article class="card">
-          <span class="tag">CS 360 | Software Engineering</span>
-          <h3>MyWeightJourney</h3>
+          <span class="tag">Outcome 1</span>
+          <h3>Collaboration</h3>
           <p>
-            An Android application developed in Java for tracking
-            weight entries and personal goals. Planned enhancements
-            include improved software architecture, validation,
-            and progress analytics.
+            Incorporating instructor feedback, communicating
+            technical decisions, and developing documentation
+            that supports collaborative decision-making.
           </p>
-          <a href="https://github.com/piercesavannahmarie-png/CS360-Mobile-Architect-Programming">
-            View Repository
-          </a>
         </article>
 
         <article class="card">
-          <span class="tag">CS 300 | Algorithms & Data Structures</span>
-          <h3>ABCU Course Catalog</h3>
+          <span class="tag">Outcome 2</span>
+          <h3>Professional Communication</h3>
           <p>
-            A C++ course management application using a binary
-            search tree. Planned enhancements include prerequisite
-            graph traversal, cycle detection, and course planning.
+            Delivering clear technical presentations,
+            artifact narratives, setup documentation,
+            and explanations of development decisions.
           </p>
-          <a href="https://github.com/piercesavannahmarie-png/CS300-Analysis-and-Design">
-            View Repository
-          </a>
         </article>
 
         <article class="card">
-          <span class="tag">CS 465 | Databases</span>
-          <h3>Travlr Getaways</h3>
+          <span class="tag">Outcome 3</span>
+          <h3>Computing Solutions</h3>
           <p>
-            A full-stack travel management application using
-            MongoDB, Express, Angular, and Node.js. Planned
-            enhancements include advanced queries, indexing,
-            and improved data validation.
+            Designing and evaluating software solutions
+            using algorithmic principles, appropriate
+            data structures, and engineering practices.
           </p>
-          <a href="https://github.com/piercesavannahmarie-png/cs465-fullstack">
-            View Repository
-          </a>
         </article>
+
+        <article class="card">
+          <span class="tag">Outcome 4</span>
+          <h3>Technical Innovation</h3>
+          <p>
+            Applying appropriate programming techniques,
+            development tools, database technologies,
+            and modern computing practices.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag">Outcome 5</span>
+          <h3>Security Mindset</h3>
+          <p>
+            Identifying potential vulnerabilities,
+            validating input, protecting user information,
+            and implementing secure development practices.
+          </p>
+        </article>
+
       </div>
     </section>
 
-    <section id="capstone">
-      <h2>CS 499 Capstone Enhancements</h2>
-      <p class="section-intro">
-        This section will document my development process,
-        original and enhanced artifacts, code review,
-        and reflection narratives.
-      </p>
+    <!-- AI Acknowledgment -->
+    <section id="acknowledgment">
 
-      <div class="grid">
-        <article class="card">
-          <h3>Code Review</h3>
-          <p>
-            A walkthrough of the original applications,
-            areas for improvement, and planned enhancements.
-          </p>
-          <p>Coming in Module Two.</p>
-        </article>
+      <h2>AI Acknowledgment</h2>
 
-        <article class="card">
-          <h3>Enhancement Narratives</h3>
-          <p>
-            Reflections explaining the technical improvements,
-            challenges, design decisions, and course outcomes.
-          </p>
-          <p>To be added during the capstone.</p>
-        </article>
-
-        <article class="card">
-          <h3>Professional Self-Assessment</h3>
-          <p>
-            A reflection on my growth throughout the Computer
-            Science program and preparation for a professional
-            career in technology.
-          </p>
-          <p>Coming in Module Seven.</p>
-        </article>
+      <div class="card">
+        <p>
+          OpenAI's ChatGPT was used as a supplemental resource
+          during enhancement planning, code development,
+          troubleshooting, testing guidance, documentation,
+          and portfolio development. I implemented and tested
+          the artifact enhancements in my local development
+          environments and reviewed the technical and written
+          materials presented in this portfolio.
+        </p>
       </div>
+
     </section>
 
+    <!-- Contact -->
     <section id="contact">
+
       <h2>Connect With Me</h2>
+
       <p>
-        Explore my source code and development projects on GitHub.
+        Explore my source code, academic projects,
+        and continued professional development on GitHub.
       </p>
-      <p>
-        <a href="https://github.com/piercesavannahmarie-png">
-          My GitHub Profile
-        </a>
-      </p>
+
+      <a class="button-secondary"
+         href="https://github.com/piercesavannahmarie-png"
+         target="_blank"
+         rel="noopener noreferrer">
+        View My GitHub Profile
+      </a>
+
     </section>
+
   </main>
 
   <footer>
-    <p>© 2026 Savannah Pierce | Computer Science ePortfolio</p>
+    <p>
+      &copy; 2026 Savannah Pierce |
+      Computer Science ePortfolio
+    </p>
+
+    <p>
+      Southern New Hampshire University |
+      CS 499 Computer Science Capstone
+    </p>
   </footer>
+
 </body>
 </html>
