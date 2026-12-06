@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -470,19 +469,107 @@
         <h4>Capstone Enhancements</h4>
 
         <ul>
-          <li>Improved modular software architecture.</li>
-          <li>Dedicated weight validation and calculation logic.</li>
-          <li>Enhanced goal-weight management.</li>
-          <li>Improved password hashing and authentication security.</li>
-          <li>User-specific data access and privacy protections.</li>
-          <li>Improved application reliability and maintainability.</li>
+          <li>
+            Improved modular software architecture through
+            separation of validation, calculations, database
+            operations, visualization, and user interface logic.
+          </li>
+
+          <li>
+            Dedicated weight validation and strict date
+            validation to improve data reliability.
+          </li>
+
+          <li>
+            Efficient single-pass progress calculations
+            that identify starting and current weights.
+          </li>
+
+          <li>
+            Enhanced goal-weight management, including
+            first-entry goal prompts and progress summaries.
+          </li>
+
+          <li>
+            PBKDF2WithHmacSHA256 password hashing with
+            210,000 iterations and randomly generated salts.
+          </li>
+
+          <li>
+            Automatic migration of legacy plaintext passwords
+            following successful authentication.
+          </li>
+
+          <li>
+            Username-scoped database operations and
+            parameterized queries to strengthen data protection.
+          </li>
+
+          <li>
+            Custom weight trend visualization using native
+            Android Canvas and Paint capabilities.
+          </li>
+
+          <li>
+            Automatic chart updates following the addition,
+            modification, or deletion of weight records.
+          </li>
+
+          <li>
+            Automated unit and database security testing
+            to improve application reliability.
+          </li>
         </ul>
 
         <h4>Technologies</h4>
 
         <p>
           Java, Android Studio, Android SDK, SQLite,
-          XML, and secure password hashing.
+          XML, Gradle, JUnit, AndroidX Test,
+          Android Canvas and Paint, and PBKDF2.
+        </p>
+
+        <h4>Testing and Verification</h4>
+
+        <p>
+          All <strong>59 of 59 automated tests passed</strong>
+          during final regression testing after the completed
+          software enhancements.
+        </p>
+
+        <ul>
+          <li>Local unit tests: 39 passed, 0 failed.</li>
+
+          <li>
+            Instrumented database security tests:
+            20 passed, 0 failed.
+          </li>
+
+          <li>
+            Manual emulator testing verified application
+            functionality and the integration of the
+            weight trend visualization.
+          </li>
+        </ul>
+
+        <p>
+          Testing evaluated input validation, progress
+          calculations, authentication, password hashing,
+          legacy password migration, and user-specific
+          database record protection. These results verify
+          the tested scenarios but do not constitute a
+          comprehensive security audit.
+        </p>
+
+        <h4>Professional Growth</h4>
+
+        <p>
+          This enhancement strengthened my understanding
+          of modular software architecture, secure application
+          development, automated testing, and data visualization.
+          These skills provide a foundation for my professional
+          goal of pursuing artificial intelligence and
+          machine learning engineering.
         </p>
 
         <hr class="divider">
@@ -490,18 +577,34 @@
         <h4>Project Resources</h4>
 
         <div class="project-links">
+
           <a class="button-secondary"
              href="https://github.com/piercesavannahmarie-png/CS360-Mobile-Architect-Programming"
              target="_blank"
              rel="noopener noreferrer">
             Original Source Code
           </a>
+
+          <a class="button"
+             href="https://github.com/piercesavannahmarie-png/CS499-ePortfolio/tree/main/artifacts/Software_Design_and_Engineering/MyWeightJourney_Enhanced"
+             target="_blank"
+             rel="noopener noreferrer">
+            Enhanced Source Code
+          </a>
+
+          <a class="button-secondary"
+             href="https://github.com/piercesavannahmarie-png/CS499-ePortfolio/blob/main/artifacts/Software_Design_and_Engineering/Software_Design_Narrative.md"
+             target="_blank"
+             rel="noopener noreferrer">
+            Final Enhancement Narrative
+          </a>
+
         </div>
 
-        <p class="pending">
-          Finalized enhanced source code, project narrative,
-          screenshots, and testing documentation will be
-          published following final revisions.
+        <p class="video-details">
+          The enhanced source code includes technical
+          documentation, installation instructions,
+          automated test cases, and implementation details.
         </p>
 
       </article>
