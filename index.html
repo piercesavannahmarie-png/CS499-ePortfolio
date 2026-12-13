@@ -838,62 +838,73 @@
 
       <!-- Enhancement Three -->
       <article class="card project-card" id="databases">
-
-        <span class="tag">
-          Enhancement Three | CS 465
-        </span>
-
+        <span class="tag">Enhancement Three | CS 465</span>
         <h3>Travlr Getaways</h3>
-
         <h4>Databases</h4>
-
-        <p>
-          Travlr Getaways is a full-stack travel management
-          application developed using the MEAN stack.
-          The application includes a customer-facing website,
-          an Angular administrative interface, a RESTful API,
-          and a MongoDB database.
-        </p>
-
+        <p>Travlr Getaways is a full-stack travel management application developed using the MEAN stack. It includes a customer-facing website, an Angular administrative interface, a RESTful API, and a MongoDB database. The enhancement improves data integrity, query efficiency, analytical reporting, security, and application reliability while preserving existing functionality.</p>
         <h4>Capstone Enhancements</h4>
-
         <ul>
-          <li>Improved database schema and data validation.</li>
-          <li>Numeric price migration and trip code normalization.</li>
-          <li>Unique, individual, and compound database indexes.</li>
-          <li>Advanced searching, filtering, sorting, and pagination.</li>
-          <li>MongoDB aggregation and statistical reporting.</li>
-          <li>Database query performance analysis.</li>
-          <li>HTML sanitization and improved API security.</li>
-          <li>Verification of JWT authentication protections.</li>
+          <li>Enhanced schema with required fields, field length restrictions, numeric price validation, and automatic timestamps.</li>
+          <li>Migration of string-based prices to numeric values and normalization of trip codes.</li>
+          <li>Separate enhanced database, travlr_cs499, preserving the original CS 465 database.</li>
+          <li>Unique trip code index, individual indexes, and compound indexes.</li>
+          <li>Advanced searching, resort and price filtering, sorting, and optional pagination.</li>
+          <li>Pagination metadata through HTTP response headers exposed to Angular through CORS.</li>
+          <li>MongoDB aggregation pipelines for overall statistics, resort-specific reporting, and price distributions.</li>
+          <li>Mongoose lean queries and MongoDB Explain Plan analysis.</li>
+          <li>Query parameter allowlisting, regular expression escaping, writable field restrictions, and standardized API errors.</li>
+          <li>HTML sanitization before storage and customer-facing rendering to mitigate potential stored cross-site scripting.</li>
+          <li>Verification of JWT authentication protections for trip creation and modification.</li>
+          <li>Asynchronous database connection handling, connection timeouts, and graceful shutdown.</li>
+          <li>Environment-based JWT configuration and startup validation of the required secret.</li>
+          <li>Updated public sample data, database setup documentation, and a safe environment configuration template.</li>
         </ul>
-
         <h4>Technologies</h4>
-
-        <p>
-          MongoDB, Mongoose, Express, Angular, Node.js,
-          JavaScript, Postman, and MongoDB Compass.
-        </p>
-
-        <hr class="divider">
-
-        <h4>Project Resources</h4>
-
-        <div class="project-links">
-          <a class="button-secondary"
-             href="https://github.com/piercesavannahmarie-png/cs465-fullstack"
-             target="_blank"
-             rel="noopener noreferrer">
-            Original Source Code
-          </a>
+        <p>MongoDB, Mongoose, Express, Angular, Node.js, JavaScript, TypeScript, Handlebars, JSON Web Tokens, sanitize-html, Postman, MongoDB Compass, and RESTful APIs.</p>
+        <h4>Database Performance Analysis</h4>
+        <p>MongoDB Explain Plan was used to compare an indexed trip code lookup with a forced collection scan. Both queries returned the same record.</p>
+        <div class="grid">
+          <div class="card"><span class="tag">Indexed Query</span><h3>1 Document Examined</h3><p>One index key examined; observed execution time: 47 milliseconds.</p></div>
+          <div class="card"><span class="tag">Collection Scan</span><h3>5 Documents Examined</h3><p>All five documents examined; observed execution time: 39 milliseconds.</p></div>
+          <div class="card"><span class="tag">Query Efficiency</span><h3>80% Reduction</h3><p>The indexed query examined 80% fewer documents in this comparison.</p></div>
         </div>
-
-        <p class="pending">
-          Finalized enhanced source code, project narrative,
-          database setup instructions, and performance
-          documentation will be published following final revisions.
-        </p>
-
+        <p>The indexed query did not execute faster in this small dataset. These observations demonstrate reduced document examination, not a general execution speed improvement.</p>
+        <h4>Final Index Verification</h4>
+        <ul>
+          <li>Index: code_1; execution stage: EXPRESS_IXSCAN.</li>
+          <li>One document returned, one document examined, and one index key examined.</li>
+          <li>No in-memory sorting.</li>
+          <li>Compass summary execution time: 41 milliseconds; individual stage time: 0 milliseconds.</li>
+        </ul>
+        <h4>Database Design and Trade-Offs</h4>
+        <p>Seven expected indexes were verified, including the default document identifier index. Indexes can improve selected queries but introduce storage and write overhead. Numeric prices support filtering and aggregation, although Decimal128 or integer-based currency storage could improve monetary precision. Optional offset-based pagination and case-insensitive regular expression searches are practical for this dataset but may require alternative approaches at larger scales.</p>
+        <h4>Testing and Verification</h4>
+        <p>All <strong>53 of 53 planned manual regression tests passed</strong> in my local development environment.</p>
+        <ul>
+          <li>Preliminary application testing: 8 of 8 passed.</li>
+          <li>Read-only API testing: 9 of 9 passed.</li>
+          <li>Input validation: 9 of 9 passed.</li>
+          <li>Authentication: 3 of 3 passed.</li>
+          <li>Authenticated database operations: 11 of 11 passed.</li>
+          <li>MongoDB Compass verification: 5 of 5 passed.</li>
+          <li>Angular administrative testing: 8 of 8 passed.</li>
+        </ul>
+        <p>Testing verified connectivity, graceful shutdown, searching, filtering, sorting, pagination, aggregation, authentication, duplicate prevention, input validation, and frontend integration. A temporary trip record verified normalized codes, numeric prices, HTML sanitization, timestamps, and persistence after Angular updates. Invalid updates preserved existing valid data. All seven indexes were verified, no string-based prices remained, and the temporary record was removed after testing.</p>
+        <p>These targeted manual checks do not constitute automated integration testing, a comprehensive security audit, or production performance benchmarking. The public sample dataset differs from the local testing dataset, and the revised public installation instructions have not yet been verified through a fresh clone.</p>
+        <h4>Limitations and Future Improvements</h4>
+        <p>The application is intended for local academic demonstration. Future improvements include role-based authorization, restricted administrative registration, automated API testing and migrations, larger-scale performance evaluation, cursor-based pagination, advanced search indexing, analytics dashboards, and production security configuration. The current application does not distinguish between authenticated administrative roles or implement a trip deletion API endpoint.</p>
+        <h4>Professional Growth</h4>
+        <p>This enhancement strengthened my understanding of database design, data migration, query optimization, statistical aggregation, secure software development, and full-stack integration. Performance evaluation reinforced the importance of considering multiple metrics, while regression testing demonstrated the value of verifying functionality across application layers.</p>
+        <p>Reliable data storage, validation, retrieval, and analytical processing support my professional goal of pursuing artificial intelligence and machine learning engineering. Personalized travel recommendations, demand forecasting, customer preference analysis, and anomaly detection are possible future enhancements, not implemented features.</p>
+        <hr class="divider">
+        <h4>Project Resources</h4>
+        <div class="project-links">
+          <a class="button-secondary" href="https://github.com/piercesavannahmarie-png/cs465-fullstack" target="_blank" rel="noopener noreferrer">Original Source Code</a>
+          <a class="button" href="https://github.com/piercesavannahmarie-png/CS499-ePortfolio/tree/main/artifacts/Databases/Travlr_Getaways_Enhanced" target="_blank" rel="noopener noreferrer">Enhanced Source Code</a>
+          <a class="button-secondary" href="https://github.com/piercesavannahmarie-png/CS499-ePortfolio/blob/main/artifacts/Databases/Databases_Narrative.md" target="_blank" rel="noopener noreferrer">Final Enhancement Narrative</a>
+          <a class="button-secondary" href="https://github.com/piercesavannahmarie-png/CS499-ePortfolio/blob/main/artifacts/Databases/Travlr_Getaways_Enhanced/DATABASE_SETUP.md" target="_blank" rel="noopener noreferrer">Database Setup Documentation</a>
+        </div>
+        <p class="video-details">The enhanced source code includes technical documentation, sample data, database setup and migration procedures, API references, environment configuration guidance, performance analysis, and detailed regression results.</p>
       </article>
 
     </section>
@@ -1019,3 +1030,4 @@
 
 </body>
 </html>
+
