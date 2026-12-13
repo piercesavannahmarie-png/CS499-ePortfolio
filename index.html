@@ -624,27 +624,178 @@
           The ABCU Course Planner is a C++ application
           originally developed to store, retrieve, and display
           academic course information using a binary search tree.
-          The enhanced application extends this functionality
-          through prerequisite relationship analysis and
-          course planning.
+          The enhanced application combines course storage
+          with graph-based prerequisite analysis and generates
+          a valid course completion order.
         </p>
 
         <h4>Capstone Enhancements</h4>
 
         <ul>
-          <li>Directed graph representation of prerequisites.</li>
-          <li>Kahn's topological sorting algorithm.</li>
-          <li>Prerequisite cycle detection.</li>
-          <li>Improved academic course planning.</li>
-          <li>Enhanced CSV parsing and input validation.</li>
-          <li>Modern C++ memory management techniques.</li>
+          <li>
+            Directed prerequisite graph using adjacency
+            lists and in-degree tracking.
+          </li>
+
+          <li>
+            Kahn's topological sorting algorithm with a
+            minimum-priority queue for deterministic
+            alphabetical selection.
+          </li>
+
+          <li>
+            Circular dependency detection that prevents
+            invalid course plans.
+          </li>
+
+          <li>
+            Prerequisite-aware course completion ordering.
+          </li>
+
+          <li>
+            Enhanced CSV validation for missing fields,
+            duplicate courses, duplicate prerequisites,
+            missing references, and self-referencing courses.
+          </li>
+
+          <li>
+            Case-insensitive course searching and improved
+            menu input handling.
+          </li>
+
+          <li>
+            Temporary data structures that preserve
+            previously loaded data after unsuccessful imports.
+          </li>
+
+          <li>
+            Modern C++ memory management using smart
+            pointers and move semantics.
+          </li>
         </ul>
 
         <h4>Technologies</h4>
 
         <p>
-          C++, Visual Studio, binary search trees,
-          directed graphs, topological sorting, and CSV processing.
+          C++, Microsoft Visual Studio, binary search trees,
+          directed graphs, adjacency lists, ordered maps,
+          priority queues, smart pointers, topological sorting,
+          and CSV processing.
+        </p>
+
+        <h4>Algorithm Analysis and Design Trade-Offs</h4>
+
+        <p>
+          Binary search tree insertion and searching require
+          O(h) time, where h is the tree height. In-order
+          traversal requires O(n) time. The tree is not
+          self-balancing, so unfavorable insertion orders
+          can result in linear-time searches.
+        </p>
+
+        <p>
+          Topological sorting requires O((V + E) log V) time
+          in this implementation because it uses ordered
+          maps and a priority queue. Graph storage requires
+          O(V + E) space.
+        </p>
+
+        <p>
+          Generating the complete course plan also requires
+          BST lookups, resulting in an overall time complexity
+          of O((V + E) log V + Vh), where V is the number
+          of courses and E is the number of prerequisite
+          relationships.
+        </p>
+
+        <p>
+          The additional logarithmic overhead supports
+          deterministic course ordering. These estimates
+          assume bounded-length course identifiers and
+          represent theoretical analysis rather than
+          measured performance benchmarks.
+        </p>
+
+        <h4>Testing and Verification</h4>
+
+        <p>
+          All <strong>19 of 19 planned manual regression tests passed</strong>
+          during final testing, along with an additional
+          dataset restoration verification.
+        </p>
+
+        <ul>
+          <li>
+            The original dataset successfully loaded eight
+            courses and eight prerequisite relationships.
+          </li>
+
+          <li>
+            A controlled five-course dataset produced the
+            expected prerequisite ordering.
+          </li>
+
+          <li>
+            A three-course circular dataset was correctly
+            identified, and invalid plan generation was
+            prevented.
+          </li>
+
+          <li>
+            Existing, lowercase, and nonexistent course
+            searches produced the expected results.
+          </li>
+
+          <li>
+            Invalid CSV files, missing files, duplicate
+            records, and invalid menu selections were
+            handled appropriately.
+          </li>
+
+          <li>
+            Previously loaded data remained available
+            following unsuccessful imports.
+          </li>
+
+          <li>
+            Bonus verification confirmed that the original
+            valid dataset could be successfully restored.
+          </li>
+        </ul>
+
+        <p>
+          Reusable CSV test datasets and detailed results
+          are included in the enhanced project. Testing
+          was manual and does not constitute exhaustive
+          verification or large-scale performance benchmarking.
+          The generated course order represents one valid
+          pathway rather than a semester-by-semester schedule.
+        </p>
+
+        <h4>Professional Growth</h4>
+
+        <p>
+          This enhancement strengthened my understanding
+          of algorithm selection, graph-based problem-solving,
+          computational complexity, defensive programming,
+          and systematic testing.
+        </p>
+
+        <p>
+          Combining binary search trees with directed graphs
+          demonstrated how multiple data structures can work
+          together to solve more complex computing problems.
+          Evaluating algorithm efficiency and implementation
+          trade-offs also improved my ability to select
+          appropriate solutions based on application requirements.
+        </p>
+
+        <p>
+          These skills provide a foundation for my professional
+          goal of pursuing artificial intelligence and machine
+          learning engineering, particularly in applications
+          involving dependency graphs, intelligent planning,
+          and data processing workflows.
         </p>
 
         <hr class="divider">
@@ -652,18 +803,35 @@
         <h4>Project Resources</h4>
 
         <div class="project-links">
+
           <a class="button-secondary"
              href="https://github.com/piercesavannahmarie-png/CS300-Analysis-and-Design"
              target="_blank"
              rel="noopener noreferrer">
             Original Source Code
           </a>
+
+          <a class="button"
+             href="https://github.com/piercesavannahmarie-png/CS499-ePortfolio/tree/main/artifacts/Algorithms_and_Data_Structures/ABCU_Course_Planner_Enhanced"
+             target="_blank"
+             rel="noopener noreferrer">
+            Enhanced Source Code
+          </a>
+
+          <a class="button-secondary"
+             href="https://github.com/piercesavannahmarie-png/CS499-ePortfolio/blob/main/artifacts/Algorithms_and_Data_Structures/Algorithms_and_Data_Structures_Narrative.md"
+             target="_blank"
+             rel="noopener noreferrer">
+            Final Enhancement Narrative
+          </a>
+
         </div>
 
-        <p class="pending">
-          Finalized enhanced source code, project narrative,
-          algorithm complexity analysis, and testing datasets
-          will be published following final revisions.
+        <p class="video-details">
+          The enhanced source code includes technical
+          documentation, build instructions, algorithm
+          complexity analysis, reusable testing datasets,
+          and detailed regression test results.
         </p>
 
       </article>
